@@ -20,7 +20,7 @@ Run `ng test` to execute the unit tests via [Vitest](https://vitest.dev).
 
 ## Running end-to-end tests
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Run `npm run build` and then `npm run e2e` to play the game in real browsers with [Playwright](https://playwright.dev). GitHub Actions does the same on every pull request and saves the screenshots.
 
 ## Further help
 
