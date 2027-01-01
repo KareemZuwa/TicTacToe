@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          check-latest: true
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Security audit
+        run: npm audit
+      - name: Build
+        run: npm run build
+      - name: Unit tests
+        run: npm test -- --watch=false
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Play the game in real browsers
+        run: npm run e2e
+      - name: Save screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: |
+            screenshots
+            playwright-report
+          if-no-files-found: ignore
