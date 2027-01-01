@@ -1,10 +1,17 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { AppButton } from '../button/button.component';
 
 @Component({
   selector: 'app-modal',
   imports: [AppButton],
   templateUrl: './modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./modal.component.css'],
 })
 export class AppModal {

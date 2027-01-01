@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppHeader } from './layout/header/header.component';
 import { AppMain } from './layout/main/main.component';
 import { AppFooter } from './layout/footer/footer.component';
@@ -7,6 +7,7 @@ import { AppFooter } from './layout/footer/footer.component';
   selector: 'app-root',
   imports: [AppHeader, AppMain, AppFooter],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.css',
 })
 export class AppComponent {

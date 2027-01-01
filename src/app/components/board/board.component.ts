@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AppButton } from '../button/button.component';
 import { CommonModule } from '@angular/common';
 import { GameService } from '../../services/game.service';
@@ -8,6 +8,7 @@ import { AppModal } from '../modal/modal.component';
   selector: 'app-board',
   imports: [CommonModule, AppButton, AppModal],
   templateUrl: './board.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './board.component.css',
 })
 export class AppBoard {
