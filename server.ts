@@ -12,6 +12,17 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+// A path that cannot be decoded is the client's mistake, not a server error
+app.use((req, res, next) => {
+  try {
+    decodeURIComponent(req.path);
+  } catch {
+    res.status(400).type('text').send('Bad Request');
+    return;
+  }
+  next();
+});
+
 // Serve static files from /browser
 app.use(
   express.static(browserDistFolder, {

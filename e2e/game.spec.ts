@@ -69,6 +69,7 @@ test('the server sends the rendered board and rejects bad requests', async ({
   expect((await home.text()).match(/<td/g)).toHaveLength(9);
 
   expect((await request.get('/does-not-exist')).status()).toBe(404);
+  expect((await request.get('/%E0%A4%A')).status()).toBe(400);
   const wrongHost = await request.get('/', {
     headers: { Host: 'evil.example' },
   });
