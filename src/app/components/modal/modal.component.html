@@ -1,13 +1,15 @@
-<div *ngIf="winner || isDraw" class="modal-overlay" (click)="onReset()">
-  <div class="modal-content" (click)="$event.stopPropagation()">
-    <h1 *ngIf="winner">
-      Game Over!
-      <h3>Player {{ winner }} wins!</h3>
-    </h1>
-    <h1 *ngIf="isDraw && !winner">
-      Game Over!
-      <h3>It's a draw!</h3>
-    </h1>
-    <app-button title="New Game" (buttonClick)="onReset()"></app-button>
+@if (winner || isDraw) {
+  <div class="modal-overlay" (click)="onReset()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div>
+        <h1>Game Over!</h1>
+        @if (winner) {
+          <h3>Player {{ winner }} wins!</h3>
+        } @else {
+          <h3>It's a draw!</h3>
+        }
+      </div>
+      <app-button title="New Game" (buttonClick)="onReset()"></app-button>
+    </div>
   </div>
-</div>
+}

@@ -1,18 +1,21 @@
 <section>
   <table [cellSpacing]="4">
     <tbody>
-      <tr *ngFor="let row of gameService.board; let rowIndex = index">
-        <td
-          *ngFor="let cell of row; let colIndex = index"
-          (click)="handleClick(rowIndex, colIndex)"
-          [ngClass]="{
-            'player-x': cell === 'X',
-            'player-o': cell === 'O'
-          }"
-        >
-          {{ cell }}
-        </td>
-      </tr>
+      @for (row of gameService.board; track $index; let rowIndex = $index) {
+        <tr>
+          @for (cell of row; track $index; let colIndex = $index) {
+            <td
+              (click)="handleClick(rowIndex, colIndex)"
+              [ngClass]="{
+                'player-x': cell === 'X',
+                'player-o': cell === 'O',
+              }"
+            >
+              {{ cell }}
+            </td>
+          }
+        </tr>
+      }
     </tbody>
   </table>
   <div class="button-container">
