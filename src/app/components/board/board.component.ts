@@ -6,8 +6,7 @@ import { AppModal } from '../modal/modal.component';
 
 @Component({
   selector: 'app-board',
-  standalone: true,
-  imports: [CommonModule, AppButton, AppModal, AppButton],
+  imports: [CommonModule, AppButton, AppModal],
   templateUrl: './board.component.html',
   styleUrl: './board.component.css',
 })

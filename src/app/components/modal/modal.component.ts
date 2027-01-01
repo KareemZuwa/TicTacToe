@@ -4,7 +4,6 @@ import { AppButton } from '../button/button.component';
 
 @Component({
   selector: 'app-modal',
-  standalone: true,
   imports: [CommonModule, AppButton],
   templateUrl: './modal.component.html',
   styleUrls: ['./modal.component.css'],
